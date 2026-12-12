@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+trimesh>=4.0
+numpy>=1.24
+scikit-learn>=1.3
+pillow>=10.0
+# Optional - true semantic embeddings for search (about 100 MB download on first run):
+# sentence-transformers>=2.6

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Asset Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">◆ 3D Asset Manager</div>
+    <form id="searchForm" class="search">
+      <input id="q" type="text" autocomplete="off"
+             placeholder='Search in plain English, e.g. "Find all low-poly vehicle models with a red colour theme"' />
+      <button type="submit">Search</button>
+      <button type="button" id="clearBtn" class="ghost">Clear</button>
+    </form>
+  </header>
+
+  <main>
+    <aside>
+      <section class="card">
+        <h3>Upload assets</h3>
+        <label class="drop" id="drop">
+          <input id="fileInput" type="file" multiple accept=".glb,.gltf,.obj,.mtl,.bin,.png,.jpg,.jpeg" />
+          <span>Drop GLB / GLTF / OBJ files here<br><small>or click to choose (many at once is fine)</small></span>
+        </label>
+        <label class="folderBtn">
+          <input id="folderInput" type="file" webkitdirectory multiple />
+          Upload a whole folder
+        </label>
+        <div id="progress" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <h3>Library</h3>
+        <div id="stats" class="muted">Loading…</div>
+        <div id="catFilters" class="chips"></div>
+        <button id="resetBtn" class="ghost small">Delete all assets</button>
+      </section>
+
+      <section class="card">
+        <h3>Try these searches</h3>
+        <div class="examples">
+          <a>Find all low-poly vehicle models with a red colour theme</a>
+          <a>high-poly characters</a>
+          <a>green trees</a>
+          <a>wooden furniture</a>
+          <a>blue cars or trucks</a>
+          <a>detailed buildings</a>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="banner" class="banner hidden"></div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty hidden">No assets yet. Upload some files on the left.</div>
+    </section>
+  </main>
+
+  <!-- Viewer modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modalBox">
+      <div id="viewer" class="viewer"></div>
+      <div class="info">
+        <button id="closeBtn" class="close">✕</button>
+        <h2 id="mTitle"></h2>
+        <div id="mBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
